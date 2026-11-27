@@ -1,153 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>erik — Extraordinary Results</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Outfit:wght@400&display=swap">
-<style>
-:root{--ink:#0c0907;--paper:#fff;--red:#e1000f;--font-serif:"Cormorant Garamond","Times New Roman",serif;--font-sans:"Outfit","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root{--ink:#0c0907;--paper:#fff;--red:#e1000f}}
-:root[data-theme="dark"]{--ink:#0c0907}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--ink);color:var(--paper)}
-body{font-family:var(--font-serif);overflow:hidden}
-.stage{position:relative;height:100svh;overflow:hidden;background:var(--ink)}
-.plate{position:absolute;left:50%;top:50%;width:1920px;height:1072px;transform:translate(-50%,-50%) scale(var(--s,1));container-type:inline-size;overflow:hidden}
-.bg{position:absolute;inset:0;overflow:hidden}
-.bg img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:72% 40%}
-.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,6,5,.4) 0%,rgba(8,6,5,.22) 34%,rgba(8,6,5,0) 58%),linear-gradient(0deg,rgba(8,6,5,.35),rgba(8,6,5,0) 30%)}
-.light{position:absolute;border-radius:50%;mix-blend-mode:screen;pointer-events:none;filter:blur(18px);opacity:0}
-.l1{right:-2cqw;top:6cqw;width:14cqw;height:28cqw;background:radial-gradient(closest-side,rgba(255,206,140,.5),rgba(255,206,140,0))}
-.l2{left:30cqw;top:30cqw;width:18cqw;height:12cqw;background:radial-gradient(closest-side,rgba(255,190,120,.38),rgba(255,190,120,0))}
-.l3{left:56cqw;top:-4cqw;width:20cqw;height:14cqw;background:radial-gradient(closest-side,rgba(255,235,200,.22),rgba(255,235,200,0))}
-.logo{font-family:var(--font-sans);color:var(--red);letter-spacing:-.01em;line-height:1;text-decoration:none}
-.nav a{color:var(--paper);text-decoration:none;font-weight:500;white-space:nowrap}
-.nav a:focus-visible,.cta:focus-visible,.menu:focus-visible,.replay:focus-visible{outline:2px solid var(--paper);outline-offset:6px}
-.menu{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
-.menu i{display:block;height:2px;background:var(--paper)}
-.eyebrow{display:flex;align-items:center;font-weight:500;text-transform:uppercase}
-.eyebrow b{display:block;height:2px;background:var(--red);transform-origin:left}
-h1{font-weight:400;letter-spacing:-.012em}
-h1 span{display:block}
-.w1{color:var(--paper)}
-.w2{color:var(--red)}
-.tag{font-style:italic;font-weight:400}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:var(--paper);text-decoration:none;font-weight:500;transition:background .4s}
-.cta:hover{background:#f20b1c}
-.cta svg{transition:transform .4s}
-.cta:hover svg{transform:translateX(6px)}
-.scroll i{display:block;width:2px;background:var(--paper);margin:0 auto}
-.scroll .pill{border:2px solid var(--paper);border-radius:999px;display:flex;align-items:flex-start;justify-content:center;padding-top:.55cqw}
-.replay{position:absolute;background:none;border:0;color:rgba(255,255,255,.55);font:italic 400 1.5cqw var(--font-serif);cursor:pointer;right:3.4cqw;bottom:2.2cqw;opacity:0;transition:opacity .4s}
-.replay:hover,.replay:focus-visible{opacity:1;color:var(--paper)}
-.hidden-init{visibility:hidden}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>erik — Extraordinary Results</title>
 
-/* Desktop: positions follow the original 2576×1438 frame */
-@media (min-width:0px){
- .logo{position:absolute;left:4.05cqw;top:1.25cqw;font-size:4.7cqw}
- .divider{position:absolute;left:12.5cqw;top:2.3cqw;height:3cqw;width:1px;background:rgba(255,255,255,.22)}
- .nav{position:absolute;left:19cqw;top:2.5cqw;display:flex;gap:3.2cqw;font-size:1.6cqw}
- .menu{position:absolute;right:3.4cqw;top:2.6cqw;width:2.7cqw;height:2cqw;gap:.62cqw}
- .eyebrow{position:absolute;left:4.3cqw;top:12.8cqw;font-size:1.28cqw;letter-spacing:.62em}
- .eyebrow b{width:8cqw;margin-left:1.5cqw}
- h1{position:absolute;left:4.2cqw;top:15.4cqw;font-size:9.6cqw;line-height:.88}
- .tag{position:absolute;left:4.3cqw;top:34.6cqw;font-size:2.5cqw;line-height:1.02}
- .cta{position:absolute;left:4.3cqw;top:43cqw;width:16.3cqw;height:4.6cqw;font-size:1.5cqw;gap:1.7cqw}
- .cta svg{width:2cqw}
- .scroll{position:absolute;left:4.35cqw;top:49.4cqw;width:2.25cqw}
- .scroll i{height:1.3cqw;margin-bottom:.8cqw}
- .scroll .pill{height:3.2cqw}
- .scroll .pill svg{width:1cqw}
-}
-/* Mobile / portrait */
-@media (max-width:0px){
- .plate{width:100%;height:100%;aspect-ratio:auto;left:0;top:0;transform:none}
- .bg img{object-position:76% 30%}
- .shade{background:linear-gradient(0deg,rgba(8,6,5,.92) 0%,rgba(8,6,5,.65) 42%,rgba(8,6,5,0) 70%),linear-gradient(180deg,rgba(8,6,5,.55),rgba(8,6,5,0) 18%)}
- .logo{position:absolute;left:6cqw;top:calc(env(safe-area-inset-top,0px) + 5cqw);font-size:13cqw}
- .divider,.nav,.scroll{display:none}
- .menu{position:absolute;right:6cqw;top:calc(env(safe-area-inset-top,0px) + 8.5cqw);width:9cqw;height:6cqw;gap:2cqw}
- .copy{position:absolute;left:6cqw;right:6cqw;bottom:calc(env(safe-area-inset-bottom,0px) + 11cqw)}
- .eyebrow{font-size:3.4cqw;letter-spacing:.6em;margin-bottom:3cqw}
- .eyebrow b{width:14cqw;margin-left:3cqw}
- h1{font-size:19.5cqw;line-height:.86;margin-bottom:5cqw}
- .tag{font-size:6.2cqw;line-height:1.1;margin-bottom:7cqw}
- .cta{width:52cqw;height:14cqw;font-size:4.6cqw;gap:4cqw}
- .cta svg{width:6cqw}
- .replay{font-size:4.2cqw;right:6cqw;bottom:calc(env(safe-area-inset-bottom,0px) + 4cqw)}
-}
-@media (prefers-reduced-motion:reduce){.light{display:none}}
-</style>
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Outfit:wght@400&display=swap">
+
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="stage">
- <div class="plate" id="plate">
-  <div class="bg"><img id="bgimg" alt="Portrait of a smiling executive in a navy blazer, in a softly lit hotel lobby" src="plate.jpg"></div>
-  <div class="light l1"></div><div class="light l2"></div><div class="light l3"></div>
-  <div class="shade"></div>
 
-  <a class="logo" href="#top" id="logo">erik</a>
-  <span class="divider" id="divider"></span>
-  <nav class="nav" id="nav" aria-label="Main"><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#results">Results</a><a href="#insights">Insights</a><a href="#contact">Contact</a></nav>
-  <button class="menu" id="menu" aria-label="Open menu"><i></i><i></i><i></i></button>
+  <main class="stage">
+    <!-- Scène 16:9 de 1920×1072 px, redimensionnée par script.js -->
+    <div class="plate" id="plate">
 
-  <div class="copy">
-   <div class="eyebrow" id="eyebrow">Delivering<b id="rule"></b></div>
-   <h1><span class="w1" id="w1">Extraordinary</span><span class="w2" id="w2">Results</span></h1>
-   <p class="tag" id="tag">Transforming ambition into<br>lasting impact.</p>
-   <a class="cta" id="cta" href="#about">Discover More
-    <svg viewBox="0 0 40 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 7h38M32 1l6 6-6 6"/></svg></a>
-  </div>
-  <div class="scroll" id="scroll" aria-hidden="true"><i></i><div class="pill"><svg viewBox="0 0 12 22" fill="none" stroke="currentColor" stroke-width="1.5" id="sarrow"><path d="M6 0v19M1 14l5 6 5-6"/></svg></div></div>
-  <button class="replay" id="replay">Replay</button>
- </div>
-</main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script>
-(function(){
- var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- var $=function(s){return document.querySelector(s)};
- var loops=[];
- var plate=$("#plate");function fit(){plate.style.setProperty("--s",Math.min(window.innerWidth/1920,window.innerHeight/1071.8))}fit();window.addEventListener("resize",fit);
- function build(){
-  loops.forEach(function(t){t.kill()});loops=[];
-  gsap.set(["#logo","#divider","#nav a","#menu","#eyebrow","#w1","#w2","#tag","#cta","#scroll","#replay",".light"],{clearProps:"all"});
-  if(reduce||!window.gsap){return}
-  gsap.set(".light",{opacity:0});
-  var tl=gsap.timeline({defaults:{ease:"power2.out"}});
-  // camera: slow push-in on the lobby depth
-  tl.fromTo("#bgimg",{scale:1.0},{scale:1.055,duration:16,ease:"sine.inOut"},0);
-  tl.from("#bgimg",{opacity:0,duration:1.6,ease:"power1.out"},0);
-  // logo, then navigation
-  tl.from("#logo",{opacity:0,filter:"blur(8px)",letterSpacing:"0.08em",duration:2.2,ease:"power2.inOut"},0.6);
-  tl.from("#divider",{opacity:0,scaleY:0,duration:1.2},1.6);
-  tl.from("#nav a",{opacity:0,duration:1.4,stagger:.16,ease:"none"},1.9);
-  tl.from("#menu",{opacity:0,duration:1.4,ease:"none"},2.4);
-  // headline
-  tl.from("#eyebrow",{opacity:0,duration:1.6,ease:"none"},2.6);
-  tl.from("#rule",{scaleX:0,duration:1.6,ease:"power3.inOut"},3.0);
-  tl.from("#w1",{opacity:0,y:70,duration:3.4,ease:"power2.out"},3.0);
-  tl.fromTo("#w2",{clipPath:"inset(0 100% 0 0)",opacity:1,y:22},{clipPath:"inset(0 -2% 0 0)",y:0,duration:2.2,ease:"power3.inOut"},5.2);
-  tl.from("#w2",{filter:"blur(6px)",duration:2.2,ease:"power2.out"},5.2);
-  // tagline, button
-  tl.from("#tag",{opacity:0,y:18,duration:2,ease:"power2.out"},6.6);
-  tl.fromTo("#cta",{clipPath:"inset(0 100% 0 0)",opacity:0},{clipPath:"inset(0 0% 0 0)",opacity:1,duration:1.6,ease:"power3.inOut"},7.6);
-  tl.from("#cta svg",{x:-14,opacity:0,duration:1.2},8.4);
-  tl.from("#scroll",{opacity:0,duration:1.4,ease:"none"},8.8);
-  // light drifting through the interior
-  tl.to(".light",{opacity:1,duration:3,stagger:.5,ease:"sine.inOut"},3);
-  loops.push(tl);
-  loops.push(gsap.to(".l1",{x:-30,y:40,opacity:.55,duration:5,repeat:-1,yoyo:true,ease:"sine.inOut",delay:4}));
-  loops.push(gsap.to(".l2",{x:60,y:-20,opacity:.5,duration:7,repeat:-1,yoyo:true,ease:"sine.inOut",delay:4}));
-  loops.push(gsap.to(".l3",{x:-80,y:20,opacity:.45,duration:9,repeat:-1,yoyo:true,ease:"sine.inOut",delay:4}));
-  loops.push(gsap.to("#sarrow",{y:5,duration:1.2,repeat:-1,yoyo:true,ease:"sine.inOut",delay:9}));
- }
- function start(){build()}
- if(document.fonts&&document.fonts.ready){document.fonts.ready.then(start)}else{window.addEventListener("load",start)}
- $("#replay").addEventListener("click",build);
- document.addEventListener("keydown",function(e){if(e.key==="r"||e.key==="R"){build()}});
-})();
-</script>
+      <!-- Arrière-plan -->
+      <div class="bg">
+        <img id="bg-img" src="plate.jpg"
+             alt="Portrait d'un dirigeant souriant en blazer marine, dans un lobby d'hôtel">
+      </div>
+      <div class="light light-1"></div>
+      <div class="light light-2"></div>
+      <div class="light light-3"></div>
+      <div class="shade"></div>
+
+      <!-- En-tête -->
+      <a class="logo" id="logo" href="#top">erik</a>
+      <span class="divider" id="divider"></span>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="#about">About</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#results">Results</a>
+        <a href="#insights">Insights</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu" id="menu" type="button" aria-label="Ouvrir le menu">
+        <i></i><i></i><i></i>
+      </button>
+
+      <!-- Contenu principal -->
+      <p class="eyebrow" id="eyebrow">Delivering<b id="rule"></b></p>
+      <h1>
+        <span class="word-1" id="word-1">Extraordinary</span>
+        <span class="word-2" id="word-2">Results</span>
+      </h1>
+      <p class="tagline" id="tagline">Transforming ambition into<br>lasting impact.</p>
+      <a class="cta" id="cta" href="#about">
+        Discover More
+        <svg viewBox="0 0 40 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M0 7h38M32 1l6 6-6 6"/>
+        </svg>
+      </a>
+
+      <!-- Indicateur de scroll -->
+      <div class="scroll" id="scroll" aria-hidden="true">
+        <i></i>
+        <div class="pill">
+          <svg id="scroll-arrow" viewBox="0 0 12 22" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 0v19M1 14l5 6 5-6"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Relancer l'animation (visible au survol, ou touche R) -->
+      <button class="replay" id="replay" type="button">Replay</button>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
