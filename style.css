@@ -1,0 +1,287 @@
+/* =========================================================
+   erik — Hero  |  16:9 uniquement
+   Toutes les positions sont en "cqw" (1cqw = 1 % de la
+   largeur de la scène), ce qui garde les proportions de la
+   maquette quelle que soit la taille de l'écran.
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+:root {
+  --ink: #0c0907;
+  --paper: #ffffff;
+  --red: #e1000f;
+  --red-hover: #f20b1c;
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Outfit", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+body {
+  font-family: var(--font-serif);
+  overflow: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 6px;
+}
+
+/* ---------- Scène ---------- */
+.stage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+/* Taille fixe de référence, réduite par script.js via --s */
+.plate {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1920px;
+  height: 1072px;
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+/* ---------- Arrière-plan ---------- */
+.bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 72% 40%;
+}
+
+/* Dégradé léger pour la lisibilité du texte */
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 6, 5, .4) 0%, rgba(8, 6, 5, .22) 34%, rgba(8, 6, 5, 0) 58%),
+    linear-gradient(0deg, rgba(8, 6, 5, .35), rgba(8, 6, 5, 0) 30%);
+}
+
+/* Lueurs chaudes qui dérivent dans l'intérieur */
+.light {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.light-1 {
+  top: 6cqw; right: -2cqw; width: 14cqw; height: 28cqw;
+  background: radial-gradient(closest-side, rgba(255, 206, 140, .5), rgba(255, 206, 140, 0));
+}
+.light-2 {
+  top: 30cqw; left: 30cqw; width: 18cqw; height: 12cqw;
+  background: radial-gradient(closest-side, rgba(255, 190, 120, .38), rgba(255, 190, 120, 0));
+}
+.light-3 {
+  top: -4cqw; left: 56cqw; width: 20cqw; height: 14cqw;
+  background: radial-gradient(closest-side, rgba(255, 235, 200, .22), rgba(255, 235, 200, 0));
+}
+
+/* ---------- En-tête ---------- */
+.logo {
+  position: absolute;
+  top: 1.25cqw;
+  left: 4.05cqw;
+  font-family: var(--font-sans);
+  font-size: 4.7cqw;
+  line-height: 1;
+  letter-spacing: -.01em;
+  color: var(--red);
+}
+
+.divider {
+  position: absolute;
+  top: 2.3cqw;
+  left: 12.5cqw;
+  width: 1px;
+  height: 3cqw;
+  background: rgba(255, 255, 255, .22);
+}
+
+.nav {
+  position: absolute;
+  top: 2.5cqw;
+  left: 19cqw;
+  display: flex;
+  gap: 3.2cqw;
+  font-size: 1.6cqw;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.menu {
+  position: absolute;
+  top: 2.6cqw;
+  right: 3.4cqw;
+  width: 2.7cqw;
+  height: 2cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .62cqw;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.menu i {
+  display: block;
+  height: 2px;
+  background: var(--paper);
+}
+
+/* ---------- Titre ---------- */
+.eyebrow {
+  position: absolute;
+  top: 12.8cqw;
+  left: 4.3cqw;
+  display: flex;
+  align-items: center;
+  font-size: 1.28cqw;
+  font-weight: 500;
+  letter-spacing: .62em;
+  text-transform: uppercase;
+}
+
+.eyebrow b {
+  display: block;
+  width: 8cqw;
+  height: 2px;
+  margin-left: 1.5cqw;
+  background: var(--red);
+  transform-origin: left;
+}
+
+h1 {
+  position: absolute;
+  top: 15.4cqw;
+  left: 4.2cqw;
+  font-size: 9.6cqw;
+  font-weight: 400;
+  line-height: .88;
+  letter-spacing: -.012em;
+}
+
+h1 span { display: block; }
+.word-1 { color: var(--paper); }
+.word-2 { color: var(--red); }
+
+.tagline {
+  position: absolute;
+  top: 34.6cqw;
+  left: 4.3cqw;
+  font-size: 2.5cqw;
+  font-style: italic;
+  line-height: 1.02;
+}
+
+/* ---------- Bouton ---------- */
+.cta {
+  position: absolute;
+  top: 43cqw;
+  left: 4.3cqw;
+  width: 16.3cqw;
+  height: 4.6cqw;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.7cqw;
+  font-size: 1.5cqw;
+  font-weight: 500;
+  background: var(--red);
+  transition: background .4s;
+}
+
+.cta:hover { background: var(--red-hover); }
+
+.cta svg {
+  width: 2cqw;
+  transition: transform .4s;
+}
+
+.cta:hover svg { transform: translateX(6px); }
+
+/* ---------- Indicateur de scroll ---------- */
+.scroll {
+  position: absolute;
+  top: 49.4cqw;
+  left: 4.35cqw;
+  width: 2.25cqw;
+}
+
+.scroll i {
+  display: block;
+  width: 2px;
+  height: 1.3cqw;
+  margin: 0 auto .8cqw;
+  background: var(--paper);
+}
+
+.pill {
+  height: 3.2cqw;
+  padding-top: .55cqw;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  border: 2px solid var(--paper);
+  border-radius: 999px;
+}
+
+.pill svg { width: 1cqw; }
+
+/* ---------- Bouton "Replay" (discret) ---------- */
+.replay {
+  position: absolute;
+  right: 3.4cqw;
+  bottom: 2.2cqw;
+  font-size: 1.5cqw;
+  font-style: italic;
+  color: rgba(255, 255, 255, .55);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .4s, color .4s;
+}
+
+.replay:hover,
+.replay:focus-visible {
+  opacity: 1;
+  color: var(--paper);
+}
+
+/* ---------- Accessibilité ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .light { display: none; }
+}
